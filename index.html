@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Classroom Murder Case</title>
+    <style>
+        body {
+            background: #0f0f0f;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 20px;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        #game {
+            max-width: 600px;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🕵️ Detective: Classroom Murder</h1>
+
+<div id="game"></div>
+
+<script>
+let step = 0;
+let clues = [];
+let murderer = "Luna";
+
+function show(text, options=[]) {
+    let game = document.getElementById("game");
+    game.innerHTML = "<p>" + text + "</p>";
+
+    options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.innerText = opt.text;
+        btn.onclick = opt.action;
+        game.appendChild(btn);
+    });
+}
+
+// START STORY
+function startGame() {
+    show(
+        "You are in a classroom with 16 students... Suddenly, the lights go out. A scream is heard. When the lights return, a student is dead.",
+        [
+            {text: "Investigate the body", action: body},
+            {text: "Question students", action: question},
+            {text: "Look around the room", action: room}
+        ]
+    );
+}
+
+// INVESTIGATE BODY
+function body() {
+    clues.push("cut");
+    show(
+        "You inspect the body. There is a sharp wound. This was no accident.",
+        [
+            {text: "Question students", action: question},
+            {text: "Look around the room", action: room},
+            {text: "Make accusation", action: accuse}
+        ]
+    );
+}
+
+// QUESTION STUDENTS
+function question() {
+    clues.push("nervous");
+    show(
+        "Some students seem calm... but Luna looks nervous. Kai says he saw nothing.",
+        [
+            {text: "Investigate body", action: body},
+            {text: "Look around the room", action: room},
+            {text: "Make accusation", action: accuse}
+        ]
+    );
+}
+
+// SEARCH ROOM
+function room() {
+    clues.push("weapon");
+    show(
+        "You find a sharp object hidden under a desk... it belongs to Luna.",
+        [
+            {text: "Investigate body", action: body},
+            {text: "Question students", action: question},
+            {text: "Make accusation", action: accuse}
+        ]
+    );
+}
+
+// ACCUSE
+function accuse() {
+    show(
+        "Who is the killer?",
+        [
+            {text: "Luna", action: () => result("Luna")},
+            {text: "Kai", action: () => result("Kai")},
+            {text: "Bella", action: () => result("Bella")}
+        ]
+    );
+}
+
+// RESULT
+function result(choice) {
+    if (choice === murderer) {
+        show("✅ Correct. Luna breaks down and confesses. You solved the case!");
+    } else {
+        show("❌ Wrong. The real killer was Luna. You failed the case.");
+    }
+}
+
+startGame();
+</script>
+
+</body>
+</html>
